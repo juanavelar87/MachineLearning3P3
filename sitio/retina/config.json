@@ -1,0 +1,95 @@
+{
+ "titulo": "Behe · Tamizaje de retinopatía",
+ "umbral": 0.5,
+ "modelos": [
+  {
+   "nombre": "MobileNetV2 · float32",
+   "archivo": "mobilenetv2_float32.onnx",
+   "verificar": true
+  },
+  {
+   "nombre": "MobileNetV2 · INT8",
+   "archivo": "mobilenetv2_int8.onnx",
+   "verificar": false
+  },
+  {
+   "nombre": "EfficientNetB0 · float32",
+   "archivo": "efficientnetb0_float32.onnx",
+   "verificar": true
+  },
+  {
+   "nombre": "EfficientNetB0 · INT8",
+   "archivo": "efficientnetb0_int8.onnx",
+   "verificar": false
+  }
+ ],
+ "entrada": {
+  "lado": 224,
+  "formato": "NHWC",
+  "escala": "0-255"
+ },
+ "etiqueta_positiva": "Retinopatía moderada o peor: referir",
+ "etiqueta_negativa": "Sin retinopatía o leve",
+ "ejemplos": [
+  {
+   "archivo": "ejemplos/prueba_2.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.9082244634628296,
+    "MobileNetV2 · INT8": 0.9903274178504944,
+    "EfficientNetB0 · float32": 0.9316662549972534,
+    "EfficientNetB0 · INT8": 0.011761371977627277
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_9.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.9300552606582642,
+    "MobileNetV2 · INT8": 0.7985248565673828,
+    "EfficientNetB0 · float32": 0.7790122032165527,
+    "EfficientNetB0 · INT8": 0.003920457325875759
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_11.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.9869340658187866,
+    "MobileNetV2 · INT8": 0.7789531946182251,
+    "EfficientNetB0 · float32": 0.9665981531143188,
+    "EfficientNetB0 · INT8": 0.007840914651751518
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_0.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.007225513458251953,
+    "MobileNetV2 · INT8": 0.003914337605237961,
+    "EfficientNetB0 · float32": 0.027498453855514526,
+    "EfficientNetB0 · INT8": 0.003920457325875759
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_1.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.017446279525756836,
+    "MobileNetV2 · INT8": 0.03914337605237961,
+    "EfficientNetB0 · float32": 0.023928433656692505,
+    "EfficientNetB0 · INT8": 0.0
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_3.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.022169440984725952,
+    "MobileNetV2 · INT8": 0.003914337605237961,
+    "EfficientNetB0 · float32": 0.028250664472579956,
+    "EfficientNetB0 · INT8": 0.003920457325875759
+   }
+  }
+ ]
+}
